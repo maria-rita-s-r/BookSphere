@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <!-- Aqui fica a configuração inicial da página, como idioma, acentos e adaptação para celular. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookSphere</title>
+
+    <!-- Aqui eu chamo o arquivo CSS que deixa a tela inicial bonita. -->
+    <link rel="stylesheet" href="./style/index.css">
+
+    <!-- MDBootstrap: eu usei como referência externa para ajudar com estilos prontos de formulário/botão. -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/8.2.0/mdb.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Essa é a tela inicial do site, onde aparece a logo, o texto de apresentação e o login. -->
+    <main class="blocodaTelaInicial">
+        <!-- Usei uma section para separar a parte principal da página. -->
+        <section class="areaPrincipal">
+
+            <!-- Lado esquerdo: apresentação do BookSphere com a logo e o texto de introdução. -->
+            <div class="ladoApresentacao">
+                <img src="./imgs/LOGOOFICIAL_semfundo.png" alt="Logo do BookSphere" class="logoBooksphere">
+
+                <div class="textoIntroducao">
+                    <p>
+                        Faça um café, sente-se e abra espaço para novas histórias. O BookSphere é o ponto de
+                        encontro dos apaixonados por leitura: descubra recomendações personalizadas, organize sua
+                        biblioteca virtual e conecte-se com uma comunidade que compartilha o mesmo amor pelos livros.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Lado direito: formulário de entrada do usuário. -->
+            <div class="ladoLogin">
+                <div class="cardLogin">
+                    <p class="subtituloLogin">Acesse sua biblioteca</p>
+                    <h1>Entrar no BookSphere</h1>
+
+                    <!-- O form agrupa os campos de login/cadastro. Como ainda não tem banco de dados, ele é só visual. -->
+                    <form>
+                        <!-- Essa div ajuda a organizar os inputs em grade no CSS. -->
+                        <div class="LoginInputs">
+                            <div class="campo-formulario">
+                                <input type="text" class="input-login" placeholder="Nome">
+                            </div>
+
+                            <div class="campo-formulario">
+                                <input type="text" class="input-login" placeholder="Sobrenome">
+                            </div>
+
+                            <div class="campo-formulario input-grande">
+                                <input type="email" class="input-login" placeholder="Email">
+                            </div>
+
+                            <div class="campo-formulario input-grande">
+                                <input type="password" class="input-login" placeholder="Senha">
+                            </div>
+                        </div>
+
+                        <!-- Usei um link com aparência de botão para abrir a página home. -->
+                        <div class="area-botao">
+                            <a class="botao-entrar" href="home.html" target="_blank"
+                                rel="noopener noreferrer">Entrar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </section>
+    </main>
+</body>
+
+</html>
+>

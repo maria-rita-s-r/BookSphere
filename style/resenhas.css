@@ -1,0 +1,239 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #f7f4fb;
+    --paper: #fffdf9;
+    --text: #241f33;
+    --soft: #665e78;
+    --line: rgba(36, 31, 51, 0.12);
+    --accent: #7b61ff;
+    --accent-soft: #eee8ff;
+    --shadow: 0 22px 55px rgba(42, 31, 75, 0.16);
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at top left, var(--accent-soft), transparent 34%),
+        linear-gradient(135deg, #ffffff 0%, var(--bg) 100%);
+}
+
+body.tema-alienista {
+    --accent: #5f6a92;
+    --accent-soft: #e8ebf7;
+}
+
+body.tema-caminho {
+    --accent: #d7685f;
+    --accent-soft: #ffe9e5;
+}
+
+body.tema-coracao {
+    --accent: #d95d95;
+    --accent-soft: #ffe8f2;
+}
+
+body.tema-hipotese {
+    --accent: #7b61ff;
+    --accent-soft: #eee8ff;
+}
+
+body.tema-casal {
+    --accent: #34415f;
+    --accent-soft: #e8ecf5;
+}
+
+body.tema-verao {
+    --accent: #d7a92e;
+    --accent-soft: #fff5cf;
+}
+
+.pagina-resenha {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 42px 22px;
+}
+
+.resenha-card {
+    width: 100%;
+    max-width: 1080px;
+    display: flex;
+    gap: 34px;
+    align-items: stretch;
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(255, 253, 249, 0.92);
+    box-shadow: var(--shadow);
+}
+
+.capa-area {
+    width: 320px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.capa-area img {
+    width: 100%;
+    height: 455px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 18px 34px rgba(42, 31, 75, 0.22);
+}
+
+.voltar {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.25s;
+}
+
+.voltar:hover {
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(42, 31, 75, 0.18);
+}
+
+.texto {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.etiqueta {
+    width: fit-content;
+    margin-bottom: 12px;
+    padding: 7px 11px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+h1 {
+    margin-bottom: 12px;
+    font-size: 38px;
+    line-height: 1.1;
+    color: var(--text);
+}
+
+.info-livro {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.info-livro span {
+    padding: 8px 11px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    color: var(--soft);
+    font-size: 13px;
+}
+
+p {
+    margin-bottom: 14px;
+    color: var(--soft);
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+h2 {
+    margin: 18px 0 12px;
+    font-size: 22px;
+    color: var(--text);
+}
+
+h2::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 3px;
+    margin-top: 8px;
+    border-radius: 999px;
+    background: var(--accent);
+}
+
+ul {
+    display: grid;
+    gap: 10px;
+    list-style: none;
+}
+
+li {
+    padding: 13px 14px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    color: var(--soft);
+    line-height: 1.55;
+}
+
+li b {
+    color: var(--text);
+}
+
+@media (max-width: 850px) {
+    .resenha-card {
+        flex-direction: column;
+        padding: 22px;
+    }
+
+    .capa-area {
+        width: 100%;
+        align-items: center;
+    }
+
+    .capa-area img {
+        max-width: 290px;
+        height: 410px;
+    }
+
+    .texto {
+        text-align: left;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 520px) {
+    .pagina-resenha {
+        padding: 24px 14px;
+    }
+
+    .resenha-card {
+        padding: 18px;
+    }
+
+    .capa-area img {
+        height: 360px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+}

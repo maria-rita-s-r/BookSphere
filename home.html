@@ -1,0 +1,734 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookSphere</title>
+    <!-- Aqui eu chamo o CSS principal da página home. -->
+    <link rel="stylesheet" href="./style/home.css">
+    <!-- Bootstrap: usei para facilitar o grid, cards, botões e carrossel. -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons: usei para colocar ícones no menu e nos botões. -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- O JavaScript do Bootstrap é necessário para o carrossel funcionar. -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<body>
+    <!-- Esse id serve como ponto de volta quando clico no botão de subir ao topo. -->
+    <div id="topo"></div>
+    <!-- container-fluid e row são classes do Bootstrap para organizar a tela em colunas. -->
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Menu lateral: ele fica à esquerda e leva para partes da própria página. -->
+            <div class="sidebar col-2">
+                <img src="./imgs/LOGOOFICIAL_semfundo.png" alt="logo">
+                <nav>
+                    <!-- Lista de links do menu. Cada href com # leva para uma seção pelo id. -->
+                    <ul>
+                        <li>
+                            <a href="#busca">
+                                <i class="bi bi-search"></i>
+                                Busca
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#resenhas">
+                                <i class="bi bi-body-text"></i>
+                                Resenhas
+                            </a>
+                        </li>
+                        <li><a href="#recomendacoes">
+                                <i class="bi bi-bookmark-heart"></i>
+                                Recomendações
+                            </a></li>
+                        <li><a href="sobre.html">
+                                <i class="bi bi-search-heart"></i>
+                                Sobre</a></li>
+                        <li>
+                            <a href="#categorias">
+                                <i class="bi bi-tags"></i>
+                                Categorias
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#biblioteca">
+                                <i class="bi bi-bookshelf"></i>
+                                Biblioteca
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#favoritos">
+                                <i class="bi bi-heart-fill"></i>
+                                Favoritos
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#ranking">
+                                <i class="bi bi-trophy-fill"></i>
+                                Ranking
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
+            <!-- Conteúdo principal da home, ocupando a maior parte da tela. -->
+            <div class="conteudo col-10">
+
+                <div class="conteudoInterno">
+
+                    <!-- Cabeçalho de boas-vindas para apresentar a página. -->
+                    <header class="boasVindas">
+                        <p>Olá, leitor</p>
+                        <h1>Bem-vindo ao BookSphere!</h1>
+                    </header>
+
+
+                    <!-- Área de destaque com o livro escolhido para aparecer primeiro. -->
+                    <h2 class="livroSemana">Livro da Semana !!!</h2>
+                    <section class="destaque">
+
+                        <div class="capa">
+                            <img src="./imgs/a hipotese do amor.jpeg" alt="Livro destaque" height="300px">
+                        </div>
+                        <div class="texto">
+                            <p>Se você é fã de uma boa comédia romântica clichê, mas que ao mesmo tempo traz uma <br>
+                                reviravolta inteligente e apaixonante, "A Hipótese do Amor" (de Ali Hazelwood) é o livro
+                                <br> perfeito para te tirar da ressaca literária!
+                            </p>
+
+                            <p>
+                                A história acompanha Olive Smith, uma cientista focada em seu doutorado que não acredita
+                                <br> muito em relacionamentos duradouros. Para convencer sua melhor amiga de que seguiu
+                                em <br> frente e está feliz, Olive entra em pânico e beija o primeiro homem que vê pela
+                                frente.
+                            </p>
+
+                            <p>O problema? Esse homem é ninguém menos que Adam Carlsen, o professor mais jovem, <br>
+                                brilhante e... absolutamente tirânico do departamento.</p>
+                        </div>
+
+
+
+                    </section>
+
+
+                    <!-- Busca simples: sem banco de dados, ela não filtra de verdade, mas ajuda na navegação. -->
+                    <section id="busca">
+
+                        <h2>Buscar Livros</h2>
+
+                        <form class="busca-container" action="#catalogo" method="get">
+                            <input type="search" name="livro" list="lista-livros" placeholder="Buscar por título, autor ou categoria">
+
+                            <!-- Pesquisei sobre datalist e entendi que ele cria sugestões prontas dentro do input. -->
+                            <datalist id="lista-livros">
+                                <option value="A hipótese do amor">
+                                <option value="A caminho de casa">
+                                <option value="É assim que acaba">
+                                <option value="Leitura de Verão">
+                                <option value="O Pequeno Príncipe">
+                            </datalist>
+
+                            <button type="submit">
+                                <i class="bi bi-search"></i>
+                                Buscar
+                            </button>
+                        </form>
+
+                        <!-- Atalhos internos para livros do próprio catálogo usando href com #. -->
+                        <div class="atalhos-busca">
+                            <a href="#livro-2">A hipótese do amor</a>
+                            <a href="#livro-1">A caminho de casa</a>
+                            <a href="#livro-3">É assim que acaba</a>
+                            <a href="#livro-5">Leitura de Verão</a>
+                        </div>
+
+                    </section>
+                    <section>
+
+                        <!-- Catálogo dos livros. Mantive o grid para organizar os cards. -->
+                        <h2 id="catalogo"> Catálogo de Livros</h2>
+                </div>
+                <!-- Cada .books é um card de livro dentro do grid. -->
+                <div class="container">
+                    <div class="books" id="livro-1">
+                        <img src="./imgs/a caminho de casa.jpeg" alt="" height="200px">
+                        <p>A caminho de casa</p>
+
+                        <!-- Pesquisei sobre input radio e usei para fazer estrelas clicáveis só com HTML e CSS. -->
+                        <div class="rating" aria-label="Avaliação do livro">
+                            <input type="radio" id="avaliacao-1-5" name="avaliacao-1"><label for="avaliacao-1-5"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-1-4" name="avaliacao-1"><label for="avaliacao-1-4"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-1-3" name="avaliacao-1"><label for="avaliacao-1-3"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-1-2" name="avaliacao-1"><label for="avaliacao-1-2"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-1-1" name="avaliacao-1"><label for="avaliacao-1-1"><i class="bi bi-star-fill"></i></label>
+                        </div>
+
+                    </div>
+                    <div class="books" id="livro-2">
+                        <img src="./imgs/a hipotese do amor.jpeg" alt="" height="200px">
+                        <p>A hipotese do amor</p>
+
+                        <div class="rating" aria-label="Avaliação do livro">
+                            <input type="radio" id="avaliacao-2-5" name="avaliacao-2"><label for="avaliacao-2-5"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-2-4" name="avaliacao-2"><label for="avaliacao-2-4"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-2-3" name="avaliacao-2"><label for="avaliacao-2-3"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-2-2" name="avaliacao-2"><label for="avaliacao-2-2"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-2-1" name="avaliacao-2"><label for="avaliacao-2-1"><i class="bi bi-star-fill"></i></label>
+                        </div>
+
+                    </div>
+                    <div class="books" id="livro-3">
+                        <img src="./imgs/assim que acaba.jpeg" alt="" height="200px">
+                        <p>É assim que caba</p>
+
+                        <div class="rating" aria-label="Avaliação do livro">
+                            <input type="radio" id="avaliacao-3-5" name="avaliacao-3"><label for="avaliacao-3-5"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-3-4" name="avaliacao-3"><label for="avaliacao-3-4"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-3-3" name="avaliacao-3"><label for="avaliacao-3-3"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-3-2" name="avaliacao-3"><label for="avaliacao-3-2"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-3-1" name="avaliacao-3"><label for="avaliacao-3-1"><i class="bi bi-star-fill"></i></label>
+                        </div>
+                    </div>
+                    <div class="books" id="livro-4">
+                        <img src="./imgs/assim que começa.jpeg" alt="" height="200px">
+                        <p>É ssim que começa</p>
+
+                        <div class="rating" aria-label="Avaliação do livro">
+                            <input type="radio" id="avaliacao-4-5" name="avaliacao-4"><label for="avaliacao-4-5"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-4-4" name="avaliacao-4"><label for="avaliacao-4-4"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-4-3" name="avaliacao-4"><label for="avaliacao-4-3"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-4-2" name="avaliacao-4"><label for="avaliacao-4-2"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-4-1" name="avaliacao-4"><label for="avaliacao-4-1"><i class="bi bi-star-fill"></i></label>
+                        </div>
+                    </div>
+                    <div class="books" id="livro-5">
+                        <img src="./imgs/leitura de verão.jpeg" alt="" height="200px">
+                        <p>Leitura de Verão</p>
+
+                        <div class="rating" aria-label="Avaliação do livro">
+                            <input type="radio" id="avaliacao-5-5" name="avaliacao-5"><label for="avaliacao-5-5"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-5-4" name="avaliacao-5"><label for="avaliacao-5-4"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-5-3" name="avaliacao-5"><label for="avaliacao-5-3"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-5-2" name="avaliacao-5"><label for="avaliacao-5-2"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-5-1" name="avaliacao-5"><label for="avaliacao-5-1"><i class="bi bi-star-fill"></i></label>
+                        </div>
+                    </div>
+                    <div class="books" id="livro-6">
+                        <img src="./imgs/eu e esse meu coração.jpeg" alt="" height="200px">
+                        <p>Eu e esse meu coração</p>
+
+                        <div class="rating" aria-label="Avaliação do livro">
+                            <input type="radio" id="avaliacao-6-5" name="avaliacao-6"><label for="avaliacao-6-5"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-6-4" name="avaliacao-6"><label for="avaliacao-6-4"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-6-3" name="avaliacao-6"><label for="avaliacao-6-3"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-6-2" name="avaliacao-6"><label for="avaliacao-6-2"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-6-1" name="avaliacao-6"><label for="avaliacao-6-1"><i class="bi bi-star-fill"></i></label>
+                        </div>
+                    </div>
+                    <div class="books" id="livro-7"><img src="./imgs/torto arado.jpeg" alt="" height="200px">
+                        <p>Torto Arado</p>
+
+                        <div class="rating" aria-label="Avaliação do livro">
+                            <input type="radio" id="avaliacao-7-5" name="avaliacao-7"><label for="avaliacao-7-5"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-7-4" name="avaliacao-7"><label for="avaliacao-7-4"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-7-3" name="avaliacao-7"><label for="avaliacao-7-3"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-7-2" name="avaliacao-7"><label for="avaliacao-7-2"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-7-1" name="avaliacao-7"><label for="avaliacao-7-1"><i class="bi bi-star-fill"></i></label>
+                        </div>
+                    </div>
+                    <div class="books" id="livro-8">
+                        <img src="./imgs/os miseráveis.jpeg" alt="" height="200px">
+                        <p>Os miseráveis</p>
+
+                        <div class="rating" aria-label="Avaliação do livro">
+                            <input type="radio" id="avaliacao-8-5" name="avaliacao-8"><label for="avaliacao-8-5"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-8-4" name="avaliacao-8"><label for="avaliacao-8-4"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-8-3" name="avaliacao-8"><label for="avaliacao-8-3"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-8-2" name="avaliacao-8"><label for="avaliacao-8-2"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-8-1" name="avaliacao-8"><label for="avaliacao-8-1"><i class="bi bi-star-fill"></i></label>
+                        </div>
+                    </div>
+                    <div class="books" id="livro-9">
+                        <img src="./imgs/o casal que mora ao lado.jpeg" alt="" height="200px">
+                        <p>O casal que mora ao lado</p>
+
+                        <div class="rating" aria-label="Avaliação do livro">
+                            <input type="radio" id="avaliacao-9-5" name="avaliacao-9"><label for="avaliacao-9-5"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-9-4" name="avaliacao-9"><label for="avaliacao-9-4"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-9-3" name="avaliacao-9"><label for="avaliacao-9-3"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-9-2" name="avaliacao-9"><label for="avaliacao-9-2"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-9-1" name="avaliacao-9"><label for="avaliacao-9-1"><i class="bi bi-star-fill"></i></label>
+                        </div>
+                    </div>
+                    <div class="books" id="livro-10"><img src="./imgs/o conto da aia.jpeg" alt="" height="200px">
+                        <p>O conto da Aia</p>
+
+                        <div class="rating" aria-label="Avaliação do livro">
+                            <input type="radio" id="avaliacao-10-5" name="avaliacao-10"><label for="avaliacao-10-5"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-10-4" name="avaliacao-10"><label for="avaliacao-10-4"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-10-3" name="avaliacao-10"><label for="avaliacao-10-3"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-10-2" name="avaliacao-10"><label for="avaliacao-10-2"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-10-1" name="avaliacao-10"><label for="avaliacao-10-1"><i class="bi bi-star-fill"></i></label>
+                        </div>
+                    </div>
+
+                    <div class="books" id="livro-11"><img src="./imgs/o silencio da casa fria.jpeg" alt="" height="200px">
+                        <p>O silencio da casa fria</p>
+
+                        <div class="rating" aria-label="Avaliação do livro">
+                            <input type="radio" id="avaliacao-11-5" name="avaliacao-11"><label for="avaliacao-11-5"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-11-4" name="avaliacao-11"><label for="avaliacao-11-4"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-11-3" name="avaliacao-11"><label for="avaliacao-11-3"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-11-2" name="avaliacao-11"><label for="avaliacao-11-2"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-11-1" name="avaliacao-11"><label for="avaliacao-11-1"><i class="bi bi-star-fill"></i></label>
+                        </div>
+                    </div>
+                    <div class="books" id="livro-12">
+                        <img src="./imgs/sertoes.jpg" alt="" height="200px">
+                        <p>Os Sertões</p>
+
+                        <div class="rating" aria-label="Avaliação do livro">
+                            <input type="radio" id="avaliacao-12-5" name="avaliacao-12"><label for="avaliacao-12-5"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-12-4" name="avaliacao-12"><label for="avaliacao-12-4"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-12-3" name="avaliacao-12"><label for="avaliacao-12-3"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-12-2" name="avaliacao-12"><label for="avaliacao-12-2"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-12-1" name="avaliacao-12"><label for="avaliacao-12-1"><i class="bi bi-star-fill"></i></label>
+                        </div>
+                    </div>
+                    <div class="books" id="livro-13">
+                        <img src="./imgs/fábulas de esopo.jpeg" alt="" height="200px">
+                        <p>Fábulas de esopo</p>
+
+                        <div class="rating" aria-label="Avaliação do livro">
+                            <input type="radio" id="avaliacao-13-5" name="avaliacao-13"><label for="avaliacao-13-5"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-13-4" name="avaliacao-13"><label for="avaliacao-13-4"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-13-3" name="avaliacao-13"><label for="avaliacao-13-3"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-13-2" name="avaliacao-13"><label for="avaliacao-13-2"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-13-1" name="avaliacao-13"><label for="avaliacao-13-1"><i class="bi bi-star-fill"></i></label>
+                        </div>
+                    </div>
+                    <div class="books" id="livro-14">
+                        <img src="./imgs/pequeno principe.jpeg" alt="" height="200px">
+                        <p>O pequeno principe</p>
+
+                        <div class="rating" aria-label="Avaliação do livro">
+                            <input type="radio" id="avaliacao-14-5" name="avaliacao-14"><label for="avaliacao-14-5"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-14-4" name="avaliacao-14"><label for="avaliacao-14-4"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-14-3" name="avaliacao-14"><label for="avaliacao-14-3"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-14-2" name="avaliacao-14"><label for="avaliacao-14-2"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-14-1" name="avaliacao-14"><label for="avaliacao-14-1"><i class="bi bi-star-fill"></i></label>
+                        </div>
+                    </div>
+                    <div class="books" id="livro-15">
+                        <img src="./imgs/o alienista.jpg" alt="" height="200px">
+                        <p>O Alienista</p>
+
+                        <div class="rating" aria-label="Avaliação do livro">
+                            <input type="radio" id="avaliacao-15-5" name="avaliacao-15"><label for="avaliacao-15-5"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-15-4" name="avaliacao-15"><label for="avaliacao-15-4"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-15-3" name="avaliacao-15"><label for="avaliacao-15-3"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-15-2" name="avaliacao-15"><label for="avaliacao-15-2"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-15-1" name="avaliacao-15"><label for="avaliacao-15-1"><i class="bi bi-star-fill"></i></label>
+                        </div>
+                    </div>
+                </div>
+
+
+                </section>
+
+                <!-- Carrossel de resenhas feito com Bootstrap. -->
+                <section id="resenhas">
+                    <h2>
+                        Resenhas
+                    </h2>
+
+                    <!-- Essa estrutura do carousel é do Bootstrap: os itens ficam dentro de carousel-inner. -->
+                    <div id="carouselExample" class="carousel slide">
+                        <div class="carousel-inner">
+
+                            <div class="carousel-item active">
+                                <div class="card mx-auto" style="width: 18rem;">
+                                    <img src="./imgs/a hipotese do amor.jpeg" class="card-img-top"
+                                        alt="A hipótese do amor">
+                                    <div class="card-body">
+                                        <h5 class="card-title">A hipótese do amor</h5>
+                                        <p class="card-text">Autor: Ali Hazelwood.</p>
+                                        <a href="./resenhas/hip_res.html" class="btn btn-primary">Resenha</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="carousel-item">
+                                <div class="card mx-auto" style="width: 18rem;">
+                                    <img src="./imgs/a caminho de casa.jpeg" class="card-img-top" alt="Livro 2">
+                                    <div class="card-body">
+                                        <h5 class="card-title">A caminho de casa</h5>
+                                        <p class="card-text">Autor: W. Bruce Camaron</p>
+                                        <a href="./resenhas/cam_res.html" class="btn btn-primary">Resenha</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="carousel-item">
+                                <div class="card mx-auto" style="width: 18rem;">
+                                    <img src="./imgs/eu e esse meu coração.jpeg" class="card-img-top" alt="Livro 2">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Eu e esse meu coração</h5>
+                                        <p class="card-text">Autor: C.C. Hunter</p>
+                                        <a href="./resenhas/eu_res.html" class="btn btn-primary">Resenha</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="carousel-item">
+                                <div class="card mx-auto" style="width: 18rem;">
+                                    <img src="./imgs/leitura de verão.jpeg" class="card-img-top" alt="Livro 2">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Leitura de verão</h5>
+                                        <p class="card-text">Autor: Emily Henry</p>
+                                        <a href="./resenhas/lei_res.html" class="btn btn-primary">Resenha</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="carousel-item">
+                                <div class="card mx-auto" style="width: 18rem;">
+                                    <img src="./imgs/o alienista.jpg" class="card-img-top" alt="Livro 2">
+                                    <div class="card-body">
+                                        <h5 class="card-title">O alienista</h5>
+                                        <p class="card-text">Machado de Assis</p>
+                                        <a href="./resenhas/ali_res.html" class="btn btn-primary">Resenha</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="carousel-item">
+                                <div class="card mx-auto" style="width: 18rem;">
+                                    <img src="./imgs/o casal que mora ao lado.jpeg" class="card-img-top" alt="Livro 2">
+                                    <div class="card-body">
+                                        <h5 class="card-title">O casal que mora ao lado</h5>
+                                        <p class="card-text">Autor: Shari Lapena</p>
+                                        <a href="./resenhas/lado_res.html" class="btn btn-primary">Resenha</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample"
+                            data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                        </button>
+
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselExample"
+                            data-bs-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                        </button>
+                    </div>
+
+                </section>
+
+                <!-- A partir daqui ficam as seções extras: categorias, biblioteca, favoritos, histórico e ranking. -->
+                <section class="rec">
+                    <!-- CATEGORIAS -->
+                    <section id="categorias" class="mt-5">
+
+                        <h2>Categorias Literárias</h2>
+
+                        <div class="categorias-container">
+
+                            <div class="categoria-card">Romance</div>
+
+                            <div class="categoria-card">Fantasia</div>
+
+                            <div class="categoria-card">Suspense</div>
+
+                            <div class="categoria-card">Ficção Científica</div>
+
+                            <div class="categoria-card">Drama</div>
+
+                            <div class="categoria-card">Literatura Brasileira</div>
+
+                        </div>
+
+                    </section>
+
+                    <!-- BIBLIOTECA PESSOAL -->
+                    <section id="biblioteca" class="mt-5">
+
+                        <h2>Minha Biblioteca</h2>
+
+                        <div class="biblioteca-container">
+
+                            <div class="livro-card">
+                                <h5>A Hipótese do Amor</h5>
+                                <p>Status: Lido</p>
+                            </div>
+
+                            <div class="livro-card">
+                                <h5>Leitura de Verão</h5>
+                                <p>Status: Lendo</p>
+                            </div>
+
+                            <div class="livro-card">
+                                <h5>Os Miseráveis</h5>
+                                <p>Status: Quero Ler</p>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <!-- FAVORITOS: cards simples para mostrar os livros preferidos. -->
+                    <section id="favoritos" class="mt-5">
+
+                        <h2>Lista de Favoritos</h2>
+
+                        <div class="favoritos-container">
+
+                            <div class="favorito-card">
+                                ❤️ A Hipótese do Amor
+                            </div>
+
+                            <div class="favorito-card">
+                                ❤️ Eu e Esse Meu Coração
+                            </div>
+
+                            <div class="favorito-card">
+                                ❤️ O Pequeno Príncipe
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <!-- HISTÓRICO -->
+                    <section id="historico" class="mt-5">
+
+                        <h2>Histórico de Leitura</h2>
+
+                        <div class="historico-container">
+
+                            <div class="historico-item">
+                                ✔ A Caminho de Casa
+                            </div>
+
+                            <div class="historico-item">
+                                ✔ A Hipótese do Amor
+                            </div>
+
+                            <div class="historico-item">
+                                📖 Leitura de Verão (em andamento)
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <!-- AVALIAÇÕES -->
+                    <section id="avaliacoes" class="mt-5">
+
+                        <h2>Avaliações dos Usuários</h2>
+
+                        <div class="avaliacao-card">
+
+                            <h5>A Hipótese do Amor</h5>
+
+                            <div class="estrelas">
+
+                        <div class="rating" aria-label="Avaliação do livro">
+                            <input type="radio" id="avaliacao-16-5" name="avaliacao-16"><label for="avaliacao-16-5"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-16-4" name="avaliacao-16"><label for="avaliacao-16-4"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-16-3" name="avaliacao-16"><label for="avaliacao-16-3"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-16-2" name="avaliacao-16"><label for="avaliacao-16-2"><i class="bi bi-star-fill"></i></label>
+                            <input type="radio" id="avaliacao-16-1" name="avaliacao-16"><label for="avaliacao-16-1"><i class="bi bi-star-fill"></i></label>
+                        </div>
+
+                            </div>
+
+                            <p>Média: 5.0</p>
+
+                        </div>
+
+                    </section>
+
+                    <!-- COMENTÁRIOS -->
+                    <section id="comentarios" class="mt-5">
+
+                        <h2>Comentários e Resenhas</h2>
+
+                        <div class="comentarios-container">
+
+                            <div class="comentario-card">
+
+                                <h5>Maria</h5>
+
+                                <p>
+                                    Uma leitura leve, divertida e extremamente
+                                    envolvente. Recomendo muito!
+                                </p>
+
+                            </div>
+
+                            <div class="comentario-card">
+
+                                <h5>João</h5>
+
+                                <p>
+                                    Excelente romance com personagens muito bem
+                                    construídos.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <!-- RECOMENDAÇÕES PERSONALIZADAS -->
+                    <section id="personalizadas" class="mt-5">
+
+                        <h2>Recomendações Personalizadas</h2>
+
+                        <div class="recomendacoes-personalizadas">
+
+                            <div class="recomendacao-card">
+                                📖 Amor, Teoricamente
+                            </div>
+
+                            <div class="recomendacao-card">
+                                📖 Melhor do que nos Filmes
+                            </div>
+
+                            <div class="recomendacao-card">
+                                📖 O Acordo
+                            </div>
+
+                            <div class="recomendacao-card">
+                                📖 1984
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <!-- RANKING: lista visual dos livros mais populares. -->
+                    <section id="ranking" class="mt-5">
+
+                        <h2>Ranking dos Livros Mais Populares</h2>
+
+                        <div class="ranking-container">
+
+                            <div class="ranking-item">
+                                🥇 A Hipótese do Amor
+                            </div>
+
+                            <div class="ranking-item">
+                                🥈 É Assim Que Acaba
+                            </div>
+
+                            <div class="ranking-item">
+                                🥉 Leitura de Verão
+                            </div>
+
+                            <div class="ranking-item">
+                                4º O Pequeno Príncipe
+                            </div>
+
+                            <div class="ranking-item">
+                                5º O Alienista
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <h2>Recomendações</h2>
+
+                    <div id="recomendacoes" class="recomendacoes">
+
+                        <div class="card" style="width: 18rem;">
+                            <div class="card-body">
+                                <h5 class="card-title">Se vc gostou de: A hipótese do Amor</h5>
+                                <h6 class="card-subtitle mb-2 text-body-secondary">recomendamos</h6>
+                                <ul>
+                                    <li><a href="https://a.co/d/0iHuZOgP">📖 Amor, Teoricamente</a></li>
+                                    <li><a href="https://a.co/d/0hBuOk9E">📖 O Acordo</a></li>
+                                    <li><a href="https://a.co/d/01wtcHcf">📖 Melhor do que nos Filmes</a></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="card" style="width: 18rem;">
+                            <div class="card-body">
+                                <h5 class="card-title">Se vc gostou de: Conto da Aia</h5>
+                                <h6 class="card-subtitle mb-2 text-body-secondary">recomendamos</h6>
+                                <ul>
+                                    <li><a href="https://a.co/d/0dO5pKaY">📖 1984</a></li>
+                                    <li><a href="https://a.co/d/0iCgeNo9">📖 Admirável Mundo Novo</a> </li>
+                                    <li><a href="https://a.co/d/02cEKHEa">📖 Fahrenheit 451</a></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="card" style="width: 18rem;">
+                            <div class="card-body">
+                                <h5 class="card-title">Se vc gostou de: Os Miseráveis</h5>
+                                <h6 class="card-subtitle mb-2 text-body-secondary">recomendamos</h6>
+                                <ul>
+                                    <li><a href="https://a.co/d/0hOZjRdp">📖 O Conde de Monte Cristo</a></li>
+                                    <li><a href="https://a.co/d/04VkizP2">📖 Crime e Castigo</a></li>
+                                    <li><a href="https://a.co/d/070eM9EW">📖 Germinal</a></li>
+                                </ul>
+                            </div>
+                        </div>
+
+
+                    </div>
+
+
+
+                </section>
+
+                        </div>
+        </div>
+    </div>
+
+    <!-- Botão para voltar ao topo: ele usa o href="#topo" para subir a página. -->
+    <a href="#topo" class="btn-topo">
+        <i class="bi bi-arrow-up"></i>
+    </a>
+
+
+    <!-- Rodapé com nome do projeto e redes sociais. -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-left">
+                <i class="bi bi-book"></i>
+                <span>© 2026 BookSphere</span>
+            </div>
+
+            <div class="footer-right">
+                <a href="#"><i class="bi bi-instagram"></i></a>
+                <a href="#"><i class="bi bi-facebook"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
+
+
+
+
+
+
+

@@ -1,0 +1,305 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre o BookSphere</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --fundo: #f7f4fb;
+            --papel: #fffdf9;
+            --texto: #241f33;
+            --suave: #665d78;
+            --linha: #e8def8;
+            --roxo: #7b61ff;
+            --lilas: #eee8ff;
+            --rosa: #fff3f8;
+            --sombra: 0 22px 55px rgba(42, 31, 75, 0.14);
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--texto);
+            background:
+                radial-gradient(circle at top left, #eee8ff, transparent 32%),
+                linear-gradient(135deg, #ffffff 0%, var(--fundo) 100%);
+        }
+
+        .paginaSobre {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 42px 22px;
+        }
+
+        .sobre {
+            width: 100%;
+            max-width: 1050px;
+            padding: 34px;
+            border: 1px solid var(--linha);
+            border-radius: 14px;
+            background: rgba(255, 253, 249, 0.92);
+            box-shadow: var(--sombra);
+        }
+
+        .topoSobre {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 30px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--linha);
+        }
+
+        .marca {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .marca img {
+            width: 120px;
+            height: auto;
+        }
+
+        .etiqueta {
+            width: fit-content;
+            margin-bottom: 8px;
+            padding: 7px 11px;
+            border-radius: 999px;
+            background: var(--lilas);
+            color: var(--roxo);
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size: 38px;
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+
+        .subtitulo {
+            color: var(--suave);
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .botaoVoltar {
+            flex-shrink: 0;
+            padding: 12px 16px;
+            border-radius: 8px;
+            background: var(--roxo);
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.25s;
+        }
+
+        .botaoVoltar:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(42, 31, 75, 0.18);
+        }
+
+        .conteudoSobre {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .textoSobre {
+            flex: 1.2;
+        }
+
+        .textoSobre p {
+            margin-bottom: 16px;
+            color: var(--suave);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .painelInfo {
+            flex: 0.8;
+            padding: 22px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--lilas), #ffffff);
+            border: 1px solid var(--linha);
+        }
+
+        h2 {
+            margin-bottom: 16px;
+            font-size: 24px;
+        }
+
+        h2::after {
+            content: "";
+            display: block;
+            width: 64px;
+            height: 3px;
+            margin-top: 8px;
+            border-radius: 999px;
+            background: var(--roxo);
+        }
+
+        .recursos {
+            display: grid;
+            gap: 12px;
+            list-style: none;
+        }
+
+        .recursos li {
+            padding: 13px 14px;
+            border-radius: 8px;
+            background: #ffffff;
+            border: 1px solid var(--linha);
+            color: var(--suave);
+            font-weight: 700;
+        }
+
+        .valores {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 30px;
+        }
+
+        .valorCard {
+            padding: 18px;
+            border-radius: 10px;
+            background: #ffffff;
+            border: 1px solid var(--linha);
+            box-shadow: 0 10px 22px rgba(42, 31, 75, 0.08);
+        }
+
+        .valorCard h3 {
+            margin-bottom: 8px;
+            font-size: 18px;
+            color: var(--texto);
+        }
+
+        .valorCard p {
+            color: var(--suave);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 850px) {
+            .topoSobre,
+            .conteudoSobre {
+                flex-direction: column;
+            }
+
+            .botaoVoltar {
+                width: 100%;
+                text-align: center;
+            }
+
+            .valores {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .paginaSobre {
+                padding: 24px 14px;
+            }
+
+            .sobre {
+                padding: 22px;
+            }
+
+            .marca {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .marca img {
+                width: 100px;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="paginaSobre">
+        <section class="sobre">
+            <div class="topoSobre">
+                <div class="marca">
+                    <img src="./imgs/LOGOOFICIAL_semfundo.png" alt="Logo do BookSphere">
+
+                    <div>
+                        <div class="etiqueta">Sobre o projeto</div>
+                        <h1>BookSphere</h1>
+                        <p class="subtitulo">Um espaço feito para descobrir histórias, organizar leituras e compartilhar experiências literárias.</p>
+                    </div>
+                </div>
+
+                <a href="home.html" class="botaoVoltar">Voltar para o início</a>
+            </div>
+
+            <div class="conteudoSobre">
+                <div class="textoSobre">
+                    <p>
+                        O BookSphere é uma plataforma criada para leitores e amantes da literatura. Nosso objetivo é incentivar a leitura, facilitar a descoberta de novos livros e proporcionar um espaço acolhedor para compartilhar opiniões, resenhas e experiências literárias.
+                    </p>
+
+                    <p>
+                        Inspirado em plataformas como o Goodreads, o BookSphere ajuda o usuário a organizar suas leituras, avaliar livros, criar listas de favoritos e encontrar recomendações de acordo com seus interesses.
+                    </p>
+
+                    <p>
+                        A ideia é tornar a leitura mais próxima, intuitiva e divertida. Cada seção do site foi pensada para que o usuário consiga navegar com facilidade, encontrar títulos interessantes e se sentir parte de uma pequena comunidade literária.
+                    </p>
+                </div>
+
+                <aside class="painelInfo">
+                    <h2>O que você encontra aqui?</h2>
+
+                    <ul class="recursos">
+                        <li>Catálogo de livros</li>
+                        <li>Resenhas e avaliações</li>
+                        <li>Livros mais populares</li>
+                        <li>Recomendações de leitura</li>
+                        <li>Organização por categorias literárias</li>
+                    </ul>
+                </aside>
+            </div>
+
+            <div class="valores">
+                <div class="valorCard">
+                    <h3>Descoberta</h3>
+                    <p>Encontrar livros novos, autores diferentes e histórias que combinem com cada momento.</p>
+                </div>
+
+                <div class="valorCard">
+                    <h3>Comunidade</h3>
+                    <p>Valorizar opiniões, resenhas e experiências de outros leitores.</p>
+                </div>
+
+                <div class="valorCard">
+                    <h3>Organização</h3>
+                    <p>Guardar favoritos, acompanhar leituras e visualizar recomendações com mais clareza.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
